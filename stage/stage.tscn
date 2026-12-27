@@ -5,6 +5,9 @@
 [ext_resource type="ArrayMesh" uid="uid://ba7lhk44sk366" path="res://stage/meshes/floor.res" id="2_vkxfl"]
 [ext_resource type="Shader" uid="uid://bromrf0kc05o8" path="res://stage/skybox.gdshader" id="3_s88my"]
 [ext_resource type="CompressedCubemap" uid="uid://bnqdokul6s4pt" path="res://stage/skybox.webp" id="4_ve7pq"]
+[ext_resource type="ArrayMesh" uid="uid://b3dsi1y878r7b" path="res://stage/meshes/tree_top.res" id="6_u7g2e"]
+[ext_resource type="ArrayMesh" uid="uid://bfs00vuvcjkew" path="res://stage/meshes/ramp.res" id="7_h4sia"]
+[ext_resource type="PackedScene" uid="uid://dx000heks00a4" path="res://coin/coin.tscn" id="8_fwirk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ve7pq"]
 shader = ExtResource("3_s88my")
@@ -38,7 +41,8 @@ metadata/_editor_floor_ = Vector3(4, 4, 0)
 environment = SubResource("Environment_vpofs")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1391392980]
-transform = Transform3D(-0.965926, -0.166366, 0.198267, 1.42109e-14, 0.766044, 0.642788, -0.258819, 0.620886, -0.739941, 0, 0, 0)
+transform = Transform3D(-0.96592593, 0.1830128, 0.18301265, 0, 0.70710695, -0.7071064, -0.25881916, -0.68301284, -0.6830123, 0, 0, 0)
+light_energy = 3.0
 shadow_enabled = true
 shadow_bias = 0.02
 shadow_blur = 1.5
@@ -101,6 +105,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, -3, 17)
 mesh = ExtResource("2_vkxfl")
 skeleton = NodePath("../GridMap")
 
+[node name="ExtraFloor3" type="MeshInstance3D" parent="." unique_id=80647559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.84972, -3.006616, 16.721794)
+mesh = ExtResource("6_u7g2e")
+skeleton = NodePath("../GridMap")
+
+[node name="ExtraFloor4" type="MeshInstance3D" parent="." unique_id=2135554362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.96371, -3.1264086, 13.127181)
+mesh = ExtResource("6_u7g2e")
+skeleton = NodePath("../GridMap")
+
+[node name="ExtraFloor5" type="MeshInstance3D" parent="." unique_id=853453574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.911879, -3.236816, 15.115168)
+mesh = ExtResource("6_u7g2e")
+skeleton = NodePath("../GridMap")
+
 [node name="Label3D" type="Label3D" parent="." unique_id=2120565569]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2106, 6, -1.99773)
 visibility_range_end = 8.5
@@ -112,3 +131,10 @@ modulate = Color(0.301961, 0.623529, 0.862745, 1)
 text = "You have found
 a secret area!"
 font_size = 48
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=833277968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0863214, -5.10548, -0.035862446)
+mesh = ExtResource("7_h4sia")
+
+[node name="Coin" parent="." unique_id=1951153673 instance=ExtResource("8_fwirk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -3, 0)
