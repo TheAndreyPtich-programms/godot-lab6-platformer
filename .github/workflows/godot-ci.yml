@@ -38,10 +38,11 @@ jobs:
           path: ${{ steps.export.outputs.archive_directory }}/*.zip
 
       - name: Create GitHub Release
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
         uses: ncipollo/release-action@v1.18.0
         with:
           token: ${{ secrets.GH_TOKEN }}
           generateReleaseNotes: true
           tag: ${{ github.ref_name }}
           artifacts: ${{ steps.export.outputs.archive_directory }}/*.zip
+          allowUpdates: true
